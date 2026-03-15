@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Job Application Tracker</h1>
+        <p class="subtitle">Track all your job applications in one place</p>
+    </header>
+
+    <main>
+        <!-- Stats Bar -->
+        <section class="stats-bar" id="statsBar">
+            <div class="stat-card">
+                <span class="stat-value" id="statTotal">0</span>
+                <span class="stat-label">Total Applied</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="statResponse">0%</span>
+                <span class="stat-label">Response Rate</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="statInterviews">0</span>
+                <span class="stat-label">Interviews</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-value" id="statOffers">0</span>
+                <span class="stat-label">Offers</span>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search by company or role..." />
+            </div>
+            <button class="btn btn-primary" id="addBtn">+ Add Application</button>
+        </section>
+
+        <!-- Kanban Board -->
+        <section class="kanban-board" id="kanbanBoard">
+            <div class="kanban-column" data-status="Applied">
+                <div class="column-header">
+                    <h2>Applied</h2>
+                    <span class="column-count" id="countApplied">0</span>
+                </div>
+                <div class="column-cards" id="colApplied"></div>
+            </div>
+            <div class="kanban-column" data-status="Phone Screen">
+                <div class="column-header">
+                    <h2>Phone Screen</h2>
+                    <span class="column-count" id="countPhoneScreen">0</span>
+                </div>
+                <div class="column-cards" id="colPhoneScreen"></div>
+            </div>
+            <div class="kanban-column" data-status="Interview">
+                <div class="column-header">
+                    <h2>Interview</h2>
+                    <span class="column-count" id="countInterview">0</span>
+                </div>
+                <div class="column-cards" id="colInterview"></div>
+            </div>
+            <div class="kanban-column" data-status="Offer">
+                <div class="column-header">
+                    <h2>Offer</h2>
+                    <span class="column-count" id="countOffer">0</span>
+                </div>
+                <div class="column-cards" id="colOffer"></div>
+            </div>
+            <div class="kanban-column" data-status="Rejected">
+                <div class="column-header">
+                    <h2>Rejected</h2>
+                    <span class="column-count" id="countRejected">0</span>
+                </div>
+                <div class="column-cards" id="colRejected"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Application</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="appForm">
+                <div class="form-group">
+                    <label for="company">Company *</label>
+                    <input type="text" id="company" required />
+                </div>
+                <div class="form-group">
+                    <label for="role">Role *</label>
+                    <input type="text" id="role" required />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dateApplied">Date Applied</label>
+                        <input type="date" id="dateApplied" />
+                    </div>
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="Applied">Applied</option>
+                            <option value="Phone Screen">Phone Screen</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="salary">Salary</label>
+                        <input type="text" id="salary" placeholder="e.g. $80,000" />
+                    </div>
+                    <div class="form-group">
+                        <label for="url">Job URL</label>
+                        <input type="url" id="url" placeholder="https://..." />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Any notes about this application..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
